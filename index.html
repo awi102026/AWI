@@ -50,9 +50,66 @@
         .large-text-mode h2 { font-size: 2.5rem !important; }
         .large-text-mode p { font-size: 1.35rem !important; }
     </style>
+<style>
+  .awi-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.7s ease;
+  }
+  .awi-splash-img {
+    max-width: 92vw;
+    max-height: 85vh;
+    object-fit: cover;
+    border-radius: 12px;
+    opacity: 0;
+    animation: splashSceneFade 3.2s ease-in-out forwards;
+  }
+  .awi-splash.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .awi-skip-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    cursor: pointer;
+  }
+  @keyframes splashSceneFade {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .awi-splash { display: none; }
+  }
+</style>
+
+
 </head>
 <body id="body-root" class="bg-slate-50 text-slate-800 font-sans antialiased transition-all duration-200">
-
+<div id="awi-splash" class="awi-splash" role="dialog" aria-label="Welcome to Aging Wonderfully Innovators">
+  <img
+    src="IMG_0999.jpeg"
+    alt="Mature Black advisor assisting an older client with home safety and aging guidance"
+    class="awi-splash-img"
+  />
+  <button type="button" id="skip-splash" class="awi-skip-btn" aria-label="Skip intro">
+    Skip
+  </button>
+</div>
     <!-- TOP UTILITY BAR (TIER 1) -->
     <div class="bg-slate-900 text-slate-200 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center text-sm gap-y-2">
@@ -605,5 +662,21 @@
             alert('Thank you! Your inquiry has been received. William Harris, CSA® will contact you shortly at 470-791-0388.');
         }
     </script>
+    <script>
+  (function () {
+    const splash = document.getElementById("awi-splash");
+    const skipBtn = document.getElementById("skip-splash");
+    if (!splash) return;
+
+    function dismissSplash() {
+      splash.classList.add("is-hidden");
+      window.setTimeout(() => splash.remove(), 750);
+    }
+
+    if (skipBtn) skipBtn.addEventListener("click", dismissSplash);
+    window.setTimeout(dismissSplash, 3200);
+  })();
+</script>
+
 </body>
 </html>
