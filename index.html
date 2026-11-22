@@ -57,18 +57,39 @@
     z-index: 9999;
     background-color: #111827;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    padding: 24px;
     opacity: 1;
     transition: opacity 0.7s ease;
   }
   .awi-splash-img {
     max-width: 92vw;
-    max-height: 85vh;
+    max-height: 62vh;
     object-fit: cover;
     border-radius: 12px;
     opacity: 0;
     animation: splashSceneFade 6.4s ease-in-out forwards;
+  }
+  .awi-splash-text {
+    max-width: 680px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    opacity: 0;
+    animation: splashSceneFade 6.4s ease-in-out forwards;
+  }
+  .awi-splash-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .awi-splash-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: #cbd5e1;
+    line-height: 1.5;
   }
   .awi-splash.is-hidden {
     opacity: 0;
@@ -98,9 +119,14 @@
 </style>
 
 
+
 </head>
 <body id="body-root" class="bg-slate-50 text-slate-800 font-sans antialiased transition-all duration-200">
 <div id="awi-splash" class="awi-splash" role="dialog" aria-label="Welcome to Aging Wonderfully Innovators">
+  <div class="awi-splash-text">
+    <h1 class="awi-splash-title">Aging Wonderfully Innovators (AWI), LLC</h1>
+    <p class="awi-splash-subtitle">Unbiased AgeTech Advisory, Home Safety &amp; Senior Placement Guidance</p>
+  </div>
   <img
     src="IMG_0999.jpeg"
     alt="Mature Black advisor assisting an older client with home safety and aging guidance"
@@ -110,6 +136,7 @@
     Skip
   </button>
 </div>
+
     <!-- TOP UTILITY BAR (TIER 1) -->
     <div class="bg-slate-900 text-slate-200 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center text-sm gap-y-2">
