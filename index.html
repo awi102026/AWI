@@ -50,92 +50,8 @@
         .large-text-mode h2 { font-size: 2.5rem !important; }
         .large-text-mode p { font-size: 1.35rem !important; }
     </style>
-<style>
-  .awi-splash {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background-color: #111827;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
-    opacity: 1;
-    transition: opacity 0.7s ease;
-  }
-  .awi-splash-img {
-    max-width: 92vw;
-    max-height: 62vh;
-    object-fit: cover;
-    border-radius: 12px;
-    opacity: 0;
-    animation: splashSceneFade 6.4s ease-in-out forwards;
-  }
-  .awi-splash-text {
-    max-width: 680px;
-    margin-bottom: 20px;
-    color: #ffffff;
-    opacity: 0;
-    animation: splashSceneFade 6.4s ease-in-out forwards;
-  }
-  .awi-splash-title {
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .awi-splash-subtitle {
-    font-size: clamp(1rem, 1.8vw, 1.2rem);
-    color: #cbd5e1;
-    line-height: 1.5;
-  }
-  .awi-splash.is-hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .awi-skip-btn {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    padding: 8px 14px;
-    font-size: 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.55);
-    color: #ffffff;
-    cursor: pointer;
-  }
-  @keyframes splashSceneFade {
-    0% { opacity: 0; }
-    25% { opacity: 1; }
-    75% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .awi-splash { display: none; }
-  }
-</style>
-
-
-
 </head>
 <body id="body-root" class="bg-slate-50 text-slate-800 font-sans antialiased transition-all duration-200">
-<div id="awi-splash" class="awi-splash" role="dialog" aria-label="Welcome to Aging Wonderfully Innovators">
-  <div class="awi-splash-text">
-    <h1 class="awi-splash-title">Aging Wonderfully Innovators (AWI), LLC</h1>
-    <p class="awi-splash-subtitle">Unbiased AgeTech Advisory, Home Safety &amp; Senior Placement Guidance</p>
-  </div>
-  <img
-    src="IMG_0999.jpeg"
-    alt="Mature Black advisor assisting an older client with home safety and aging guidance"
-    class="awi-splash-img"
-  />
-  <button type="button" id="skip-splash" class="awi-skip-btn" aria-label="Skip intro">
-    Skip
-  </button>
-</div>
 
     <!-- TOP UTILITY BAR (TIER 1) -->
     <div class="bg-slate-900 text-slate-200 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
@@ -350,22 +266,21 @@
                     </ul>
                 </div>
 
-              <!-- SERVICE CARD 3 -->
-<div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 hover:shadow-lg transition-shadow">
-  <div class="w-14 h-14 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">
-    <i class="fas fa-hands-helping"></i>
-  </div>
-  <h3 class="text-xl font-bold text-slate-900 mb-3">Senior Placement Assistance</h3>
-  <p class="text-slate-600 text-sm leading-relaxed mb-4">
-    Compassionate, unbiased guidance to help families evaluate and transition into trusted assisted living, memory care, or independent senior communities.
-  </p>
-  <ul class="text-xs text-slate-700 space-y-2">
-    <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i>Care Level &amp; Budget Assessment</li>
-    <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i>Vetted Community Tours &amp; Matching</li>
-    <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i>Family Transition &amp; Move Coordination</li>
-  </ul>
-</div>
-  
+                <!-- SERVICE CARD 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Technology Setup & Family Onboarding</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Hands-on guidance to ensure proper setup, family network connections, and smooth adoption for older adults.
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i> Wi-Fi Connectivity & Range Optimization</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i> Closed-Network Family Video Setup</li>
+                        <li class="flex items-center"><i class="fas fa-check text-brand-700 mr-2"></i> Voice-Activated Daily Reminders</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -415,27 +330,29 @@
 
                 <div class="lg:col-span-6 bg-slate-800 p-8 rounded-2xl border border-slate-700">
                     <h3 class="text-2xl font-bold text-white mb-4">Request Placement Consultation</h3>
-                    <form onsubmit="handleFormSubmit(event)" class="space-y-4 text-sm">
+                    <form action="https://formspree.io/f/xbgoerbj" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4 text-sm">
+                        <input type="hidden" name="_subject" value="New Placement Consultation Request - AWI Website">
+                        <input type="hidden" name="form_source" value="Assisted Living Placement Form">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
-                            <input type="text" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                            <input type="text" name="full_name" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number</label>
-                            <input type="tel" placeholder="(555) 000-0000" autocomplete="off" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                            <input type="tel" name="phone_number" placeholder="470-791-0388" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Care Level Needed</label>
-                            <select class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
-                                <option>Assisted Living</option>
-                                <option>Memory Care</option>
-                                <option>Independent Living with Support</option>
-                                <option>Undecided / Exploring Options</option>
+                            <select name="care_level" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                                <option value="Assisted Living">Assisted Living</option>
+                                <option value="Memory Care">Memory Care</option>
+                                <option value="Independent Living with Support">Independent Living with Support</option>
+                                <option value="Undecided / Exploring Options">Undecided / Exploring Options</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Preferred Location or Timeline</label>
-                            <textarea rows="3" placeholder="Specify city, area, and ideal move-in timeframe..." class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500"></textarea>
+                            <textarea name="location_timeline" rows="3" placeholder="Specify city, area, or ideal move-in timeframe..." class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-lg transition-colors">
                             Submit Placement Inquiry
@@ -541,34 +458,14 @@
                 </div>
 
                 <div class="lg:col-span-7 space-y-4">
-            <div>
-        <p class="text-xs font-bold text-brand-700 uppercase tracking-wider mb-2">About Our Founder</p>
-        <h2 class="text-3xl font-extrabold text-slate-900 leading-snug">Dedicated to Helping Seniors Live Life Wonderfully</h2>
-    </div>
-
-
-    
-    <div class="space-y-3">
-        <h3 class="text-lg font-bold text-slate-800">Professional Expertise Meets Real-World Caring</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">
-            Founded by William Harris, CSA® and Certified AgeTech Specialist, Aging Wonderfully Innovators was created out of a commitment to help older adults maintain independence, dignity, safety, and peace of mind as they age.
-        </p>
-        <p class="text-slate-600 text-sm leading-relaxed">
-            William combines years of professional experience across elder care, finance, and assistive technology with firsthand experience as a family caregiver. Managing his father’s in-home care daily gives him a deeply personal understanding of what families navigate when coordinating care, evaluating housing options, and making essential safety decisions.
-        </p>
-    </div>
-
-    <div class="space-y-3 pt-2">
-        <h3 class="text-lg font-bold text-slate-800">Bridging Innovation, Care, and Safety</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">
-            At Aging Wonderfully Innovators, William bridges the gap between emerging AgeTech solutions, non-medical senior placement consulting, and practical home safety modifications. His focus is helping older adults thrive in place or transition smoothly into supportive environments, while equipping families with total confidence in their loved ones' care.
-        </p>
-    </div>
-
-    <blockquote class="bg-slate-50 border-l-4 border-brand-600 p-4 rounded-r-lg italic text-slate-700 text-sm font-medium mt-4">
-        &ldquo;Aging isn't just about adding years to life—it's about making those years as safe, independent, and wonderful as possible.&rdquo;
-    </blockquote>
-
+                    <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">About Our Founder</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Dedicated to Senior Empowerment</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Founded by William Harris, CSA® and Certified AgeTech Specialist, <strong class="font-semibold text-slate-900">Aging Wonderfully Innovators</strong> was established to bridge the gap between emerging senior technology and practical home safety. 
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        With extensive experience spanning elder care, healthcare, and technology evaluation, William helps older adults and their family caregivers navigate solutions that enhance independence while maintaining peace of mind.
+                    </p>
                 </div>
             </div>
         </div>
@@ -584,29 +481,31 @@
                     <p class="text-slate-600 text-sm mt-2">Call us directly at <strong class="text-slate-900">470-791-0388</strong> or submit an inquiry below.</p>
                 </div>
 
-                <form onsubmit="handleFormSubmit(event)" class="space-y-4 text-sm">
+                <form action="https://formspree.io/f/xbgoerbj" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4 text-sm">
+                    <input type="hidden" name="_subject" value="New General Consultation Request - AWI Website">
+                    <input type="hidden" name="form_source" value="Main Contact Form">
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
-                            <input type="text" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
+                            <input type="text" name="name" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
-                            <input type="tel" placeholder="(555) 000-0000" autocomplete="off" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
+                            <input type="tel" name="phone_number" placeholder="470-791-0388" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Service Interest</label>
-                        <select class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
-                            <option>AgeTech Technology Advisory</option>
-                            <option>Assisted Living Placement Consultation</option>
-                            <option>Home Safety Environmental Audit</option>
-                            <option>General Caregiver Consultation</option>
+                        <select name="service_interest" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700">
+                            <option value="AgeTech Technology Advisory">AgeTech Technology Advisory</option>
+                            <option value="Assisted Living Placement Consultation">Assisted Living Placement Consultation</option>
+                            <option value="Home Safety Environmental Audit">Home Safety Environmental Audit</option>
+                            <option value="General Caregiver Consultation">General Caregiver Consultation</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">How can we assist you?</label>
-                        <textarea rows="4" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700"></textarea>
+                        <textarea name="message" rows="4" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-700"></textarea>
                     </div>
                     <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl shadow transition-colors">
                         Send Consultation Request
@@ -685,26 +584,37 @@
             }
         }
 
-        function handleFormSubmit(e) {
+        async function handleFormSubmit(e) {
             e.preventDefault();
-            alert('Thank you! Your inquiry has been received. William Harris, CSA® will contact you shortly at 470-791-0388.');
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending...';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    form.reset();
+                    alert('Thank you! Your inquiry has been received. William Harris, CSA® will contact you shortly at 470-791-0388.');
+                } else {
+                    alert('There was a problem submitting your request. Please call us directly at 470-791-0388.');
+                }
+            } catch (error) {
+                alert('Network error submitting your request. Please call us directly at 470-791-0388.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            }
         }
     </script>
-    <script>
-  (function () {
-    const splash = document.getElementById("awi-splash");
-    const skipBtn = document.getElementById("skip-splash");
-    if (!splash) return;
-
-    function dismissSplash() {
-      splash.classList.add("is-hidden");
-      window.setTimeout(() => splash.remove(), 750);
-    }
-
-    if (skipBtn) skipBtn.addEventListener("click", dismissSplash);
-    window.setTimeout(dismissSplash, 6400);
-  })();
-</script>
-
 </body>
 </html>
