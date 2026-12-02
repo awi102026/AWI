@@ -418,15 +418,15 @@
                     <form onsubmit="handleFormSubmit(event)" class="space-y-4 text-sm">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
-                            <input type="text" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                            <input type="text" name="name" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number</label>
-                            <input type="tel" placeholder="(555) 000-0000" autocomplete="off" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                            <input type="tel" name="phone" placeholder="(555) 000-0000" autocomplete="off" required class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Care Level Needed</label>
-                            <select class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
+                            <select name="care_level" class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500">
                                 <option>Assisted Living</option>
                                 <option>Memory Care</option>
                                 <option>Independent Living with Support</option>
@@ -435,7 +435,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Preferred Location or Timeline</label>
-                            <textarea rows="3" placeholder="Specify city, area, and ideal move-in timeframe..." class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500"></textarea>
+                            <textarea name="location_timeline" rows="3" placeholder="Specify city, area, and ideal move-in timeframe..." class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-brand-500"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-lg transition-colors">
                             Submit Placement Inquiry
